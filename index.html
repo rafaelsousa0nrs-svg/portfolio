@@ -1,168 +1,487 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rafael Nascimento — Filmmaker · Photographer · Video Editor</title>
-  <meta name="claude:search" content="Site de portfólio de um filmmaker, fotógrafo e editor de vídeo, com vídeo de fundo na abertura, serviços, processo de trabalho e formulário de orçamento que abre o WhatsApp. Visual claro e editorial, tipografia serifada grande. Tem páginas de trabalhos com abas e ficha técnica, e página Quem sou.">
-  <meta name="description" content="Rafael Nascimento — filmmaker, fotógrafo e editor de vídeo. Direção, captação, edição, motion e conteúdo para redes.">
-  <meta name="theme-color" content="#F8F7F4">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171717'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23F8F7F4' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rafael Nascimento, vídeo maker e motion</title>
+<meta name="claude:search" content="Site de portfólio de Rafael Nascimento, vídeo maker e motion em Brasília. A abertura roda vídeos em loop comandados por uma timeline animada. Um projetor gira os vídeos verticais e três rodas mudam a cor de um frame. Traz projetos que passam quadro a quadro com o mouse, comparação de cor, serviços e um formulário que monta o pedido de orçamento. Visual em grafite, areia e laranja.">
+<meta name="description" content="Rafael Nascimento, vídeo maker e motion em Brasília. Filmagem, edição em tempo real, motion e cor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..900&display=swap">
+<style>
+/* Grafite da interface de edição, areia da foto do Rafael, trio âmbar/laranja/tijolo */
+:root{color-scheme:dark;--graphite:#17181a;--panel:#232528;--line:#3a3d41;--sand:#d0ae88;--paper:#f3ebe1;--mute:#aeb0b2;--amber:#e0a044;--orange:#e06e36;--brick:#c0503f;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--graphite);color:var(--paper);font:400 18px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h2{font-weight:800;font-size:clamp(36px,5.2vw,68px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h3{font-weight:700;font-size:clamp(21px,2vw,27px);line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1360px;margin:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:10px;border:0;font:700 17px/1.2 "Sofia Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--orange);color:var(--graphite)}
+.btn:hover{background:var(--amber)}
+.btn.ghost{background:rgba(23,24,26,.55);color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(243,235,225,.5)}
+.btn.ghost:hover{background:var(--graphite)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body data-page="home">
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<body>
 
-  <header class="site-header site-header--over" data-header>
-    <a href="index.html" class="brand" data-short-name>RAFAEL</a>
-    <nav class="nav" aria-label="Principal">
-      <a href="trabalhos.html">Trabalhos</a>
-      <a href="quem-sou.html">Quem sou</a>
-      <a href="#servicos">Serviços</a>
-    </nav>
-    <a href="#contato" class="btn btn--small nav-cta">Orçamento</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
-      <span class="sr-only">Abrir menu</span><span class="menu-toggle__line"></span><span class="menu-toggle__line"></span>
-    </button>
-  </header>
-  <div class="mobile-menu" id="menu-mobile" data-mobile-menu hidden>
-    <nav aria-label="Menu mobile">
-      <a href="trabalhos.html">Trabalhos</a>
-      <a href="quem-sou.html">Quem sou</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#contato">Orçamento</a>
-    </nav>
+<style>
+.hero{position:relative;height:max(100svh,660px);display:flex;flex-direction:column;overflow:hidden;background:#0c1112}
+.stage,.stage img,.stage iframe{position:absolute;inset:0;width:100%;height:100%}
+.stage img{object-fit:cover;opacity:0;will-change:transform}
+.stage img.show{opacity:1}
+.stage .fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.stage .fv.show{opacity:1}
+.stage iframe{border:0;inset:auto;left:50%;top:50%;width:max(100vw,177.78svh);height:max(56.25vw,100svh);transform:translate(-50%,-50%) scale(var(--z,1.02));opacity:0;pointer-events:none}
+.stage iframe.show{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(23,24,26,.72),transparent 26%),linear-gradient(0deg,var(--graphite) 20%,rgba(23,24,26,.78) 38%,rgba(23,24,26,.5) 58%,transparent 78%)}
+.hero>*:not(.stage){position:relative;z-index:1}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.6vw,36px);padding-block:20px;width:100%;margin-block:0}
+.nav .mark{font-weight:900;font-size:25px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.nav a:not(.mark):not(.btn){display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.nav a:not(.mark):not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
+.nav .btn{min-height:44px;padding-inline:18px}
+.front{margin-block:auto 0;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;padding-bottom:26px}
+h1{font-weight:900;font-size:clamp(54px,9.1vw,150px);line-height:.88;letter-spacing:-.04em;margin-left:-.04em;flex:1 0 100%}
+.front .sub{font-size:clamp(19px,1.7vw,25px);line-height:1.35;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.tl{height:196px;background:rgba(23,24,26,.9);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;flex:none}
+.tl:active{cursor:grabbing}
+.track{position:absolute;left:0;top:0;height:100%;width:max-content;display:flex;will-change:transform}
+.seg{width:660px;flex:none;padding-right:3px;display:grid;grid-template-rows:26px 26px 78px 44px;gap:4px}
+.rule{background:repeating-linear-gradient(90deg,#74777a 0 1px,transparent 1px 110px) 0 100%/auto 13px repeat-x,repeating-linear-gradient(90deg,#4a4d50 0 1px,transparent 1px 22px) 0 100%/auto 7px repeat-x}
+.tag{border-radius:5px;background:var(--sand);color:var(--graphite);font-size:15px;line-height:26px;font-weight:700;padding-inline:10px;white-space:nowrap;overflow:hidden}
+.seg:nth-child(even) .tag{margin-left:92px;background:var(--amber)}.seg:nth-child(odd) .tag{margin-right:170px}
+.film{display:flex;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line)}
+.film i{flex:1;background-size:auto 100%;background-repeat:no-repeat;opacity:.62}
+.seg.now .film{outline:3px solid var(--orange);outline-offset:-3px}.seg.now .film i{opacity:1}
+.wave{border-radius:5px;background-color:#5c2a21;background-size:660px 100%}
+.needle{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--orange);pointer-events:none}
+.needle::before{content:"";position:absolute;top:0;left:-8px;border:9px solid transparent;border-top:13px solid var(--orange)}
+.pp{width:50px;height:50px;border:0;border-radius:50%;background:var(--paper);color:var(--graphite);cursor:pointer;display:grid;place-items:center}
+.pp svg{width:20px;height:20px}
+@media(max-width:900px){.nav .opt{display:none!important}.front{padding-right:var(--pad)}.tl{height:168px}.seg{grid-template-rows:24px 26px 64px 34px}}
+</style>
+<header class="hero" id="topo">
+  <div class="stage" id="stage"></div>
+  <div class="wrap nav">
+    <a class="mark" href="#topo">rafvisio</a>
+    <a class="opt" href="#trabalhos">Trabalhos</a>
+    <a class="opt" href="#reels">Reels</a>
+    <a class="opt" href="#cor">Cor</a>
+    <a class="opt" href="#sobre">Sobre</a>
+    <a class="btn" href="#orcamento">Pedir orçamento</a>
   </div>
+  <div class="wrap front">
+    <h1>Rafael Nascimento</h1>
+    <p class="sub">Vídeo maker e motion em Brasília. Filmo, edito, animo e dou a cor final.</p>
+    <div class="cta"><a class="btn" href="#trabalhos">Ver trabalhos</a><button class="pp" id="pp" type="button" aria-label="Pausar animações"></button></div>
+  </div>
+  <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Timeline da abertura: arraste ou use as setas para trocar de clipe" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><div class="track" id="track"></div><div class="needle"></div></div>
+</header>
 
-  <main id="conteudo">
-    <!-- ABERTURA COM VÍDEO -->
-    <section class="hero" aria-label="Abertura">
-      <div class="hero__video" data-hero-video aria-hidden="true"></div>
-      <div class="hero__shade" aria-hidden="true"></div>
-      <div class="hero__content">
-        <p class="hero__roles" data-reveal data-roles>Filmmaker · Photographer · Video Editor</p>
-        <h1 class="hero__title" data-split>Rafael <em>Nascimento</em></h1>
-        <div class="hero__row" data-reveal>
-          <p data-tagline>Luz, tempo e intenção em cada frame.</p>
-          <a href="trabalhos.html" class="btn btn--light">Ver trabalhos</a>
-        </div>
-      </div>
-      <a href="#destaques" class="scroll-cue" aria-label="Rolar para o conteúdo"><span>Scroll</span><i></i></a>
-    </section>
+<style>
+.works{padding-block:clamp(64px,9vw,128px)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 48px;margin-bottom:clamp(26px,4vw,52px)}
+.head p{max-width:40ch;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(16px,2vw,28px)}
+.clip{display:block;text-decoration:none;grid-column:span 6}
+.clip.third{grid-column:span 4}.view.pic{background-size:cover!important;background-position:center;height:auto!important}.big .view.pic,.small .view.pic{height:clamp(210px,31vw,430px)!important}.lite .view.pic{aspect-ratio:21/8;border-radius:6px;margin:0}.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.view video.on{opacity:1}.clip.full{grid-column:1/-1}.clip.big{grid-column:span 7}.clip.small{grid-column:span 5}
+.view{position:relative;overflow:hidden;border-radius:6px;background:#000 0 0/800% 100% no-repeat;aspect-ratio:16/9}
+.full .view{aspect-ratio:640/302;border-radius:0;margin-inline:calc(50% - 50vw)}
+.big .view,.small .view{height:clamp(210px,31vw,430px);aspect-ratio:auto;width:100%;background-size:auto 100%}
+.head-line{position:absolute;top:0;bottom:0;width:2px;background:var(--orange);opacity:0;pointer-events:none}
+.head-line::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:9px solid var(--orange)}
+.on .head-line{opacity:1}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding-top:15px}
+.cap span{color:var(--mute)}
+.clip:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--orange)}
+.more{margin-top:clamp(34px,5vw,60px)}
+@media(max-width:760px){.clip,.clip.big,.clip.small,.clip.third{grid-column:1/-1}.big .view.pic,.small .view.pic{height:auto!important}.big .view,.small .view{height:auto;aspect-ratio:16/9;background-size:800% 100%}}
+</style>
+<main>
+<section class="works" id="trabalhos">
+  <div class="wrap">
+    <div class="head"><h2>Trabalhos</h2><p id="hint">Passe o mouse sobre um projeto para correr os quadros. Clique para assistir.</p></div>
+    <div class="grid" id="grid"></div>
+    <p class="more"><a class="btn ghost" href="#reels">Ver os verticais</a></p>
+  </div>
+</section>
 
-    <!-- DESTAQUES -->
-    <section class="section" id="destaques" aria-labelledby="dest-title">
-      <div class="head">
-        <h2 id="dest-title" class="title" data-split>Trabalhos em <em>destaque</em></h2>
-        <a href="trabalhos.html" class="link-arrow" data-reveal>Ver todos os trabalhos →</a>
-      </div>
-      <div class="featured" data-featured></div>
-    </section>
+<style>
+.proj{position:relative;background:#0c1112;overflow:hidden;padding-block:clamp(56px,7vw,100px)}
+.proj .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;--D:min(760px,56vw)}
+.left{position:relative;z-index:2}
+.left p{color:var(--mute);margin-top:14px;max-width:34ch}
+.screen{position:relative;display:block;width:min(286px,22vw);aspect-ratio:9/16;margin-top:26px;background:#000;border-radius:4px;overflow:hidden;box-shadow:0 0 90px rgba(224,160,68,.32)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.screen video.on{opacity:1}
+.rolls{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.rolls button{min-height:44px;padding:8px 16px;border:0;border-radius:9px;background:var(--panel);color:var(--paper);font:600 16px "Sofia Sans",system-ui,sans-serif;cursor:pointer}.rolls button:hover{background:var(--line)}.rolls button[aria-pressed=true]{background:var(--sand);color:var(--graphite)}
+.beam{position:absolute;z-index:1;pointer-events:none;inset:0;width:100%;height:100%;overflow:visible}
+.reel{position:relative;width:var(--D);height:var(--D);touch-action:pan-y;cursor:grab;justify-self:end;margin-right:calc(var(--D)*-.12);user-select:none}
+.reel:active{cursor:grabbing}
+.spin{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#17181a 0 5%,#cba880 5.2% 6.4%,#2a2d30 6.6% 27%,#3a3d41 27.2% 28%,#1c1e20 28.2% 69.4%,#3a3d41 69.6% 70.7%,transparent 70.9%);will-change:transform}
+.hole{position:absolute;left:50%;top:50%;width:11%;height:11%;margin:-5.5%;border-radius:50%;background:#0c1112;box-shadow:inset 0 0 0 2px #45494d}
+.cell{position:absolute;left:50%;top:50%;width:11.8%;aspect-ratio:9/16;margin:-10.5% 0 0 -5.9%;border-radius:4px;overflow:hidden;filter:brightness(.62);transition:filter .3s;box-shadow:0 0 0 3px #17181a}
+.cell img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cell.now,.cell:hover,.cell:focus-visible{filter:none}.cell.now{box-shadow:0 0 0 4px var(--amber)}
+.flick{animation:fl 1.1s steps(2) infinite}@keyframes fl{50%{opacity:.86}}
+.paused .flick,.paused .band div{animation-play-state:paused}
+@media(max-width:760px){.proj .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;gap:40px;--D:min(560px,118vw)}.left{width:100%}.screen{width:min(230px,58vw);margin-inline:auto}.reel{margin:0;justify-self:center}}
+</style>
+<section class="proj" id="reels">
+  <div class="wrap" id="pw">
+    <svg class="beam flick" aria-hidden="true"><defs><linearGradient id="bg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6d9a8" stop-opacity=".62"/><stop offset="1" stop-color="#e0a044" stop-opacity=".1"/></linearGradient></defs><polygon id="poly" fill="url(#bg)"/></svg>
+    <div class="left"><h2>Feito para a tela em pé</h2><p>Escolha um rolo, gire e clique para assistir.</p><div class="rolls" id="rolls" role="group" aria-label="Rolos do projetor"></div><a class="screen" id="screen" target="_blank" rel="noopener"><img id="scr" alt=""><video id="scv" muted loop playsinline></video></a></div>
+    <div class="reel" id="reel"><div class="spin" id="spin"></div></div>
+  </div>
+</section>
 
-    <!-- SERVIÇOS -->
-    <section class="section" id="servicos" aria-labelledby="serv-title">
-      <div class="head head--center">
-        <h2 id="serv-title" class="title" data-split>Meus <em>serviços</em></h2>
-        <p class="lead" data-reveal>Do conceito ao corte final, com cuidado de cinema em cada entrega.</p>
-      </div>
-      <div class="services">
-        <article class="service" data-reveal>
-          <span class="service__num">01</span>
-          <h3>Direção &amp; Captação</h3>
-          <p>Planejo e filmo o projeto pensando na história, na luz e no ritmo — para marcas, artistas e eventos.</p>
-        </article>
-        <article class="service" data-reveal>
-          <span class="service__num">02</span>
-          <h3>Fotografia</h3>
-          <p>Imagens still para campanhas, eventos e retratos, com a mesma direção visual dos vídeos.</p>
-        </article>
-        <article class="service" data-reveal>
-          <span class="service__num">03</span>
-          <h3>Edição &amp; Pós-produção</h3>
-          <p>Montagem, ritmo, trilha e acabamento de cor que transformam horas de material em um filme que prende.</p>
-        </article>
-        <article class="service" data-reveal>
-          <span class="service__num">04</span>
-          <h3>Motion Design</h3>
-          <p>Animações, tipografia em movimento e elementos gráficos que dão vida às ideias.</p>
-        </article>
-        <article class="service" data-reveal>
-          <span class="service__num">05</span>
-          <h3>Conteúdo para Redes</h3>
-          <p>Reels, realtimes e cortes verticais pensados para o feed, com entrega rápida e linguagem nativa.</p>
-        </article>
-      </div>
+<style>
+.color{padding-block:clamp(64px,9vw,120px)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 390px;background:var(--panel);border-radius:14px;overflow:hidden;margin-bottom:clamp(28px,4vw,52px)}
+.mon{position:relative;min-height:clamp(240px,40vw,560px);background:#000}
+.mon canvas,.mon .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grade{padding:26px;align-self:center;width:100%}
+.grade p{font-size:18px;line-height:1.35}
+.wheels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 18px}
+.wheel{text-align:center;font-size:16px;font-weight:600}
+.disc{position:relative;aspect-ratio:1;border-radius:50%;margin-bottom:7px;border:3px solid var(--c);touch-action:none;cursor:grab;background:radial-gradient(circle,#4a4c4f 0,rgba(74,76,79,.55) 45%,transparent 78%),conic-gradient(from 90deg,#b4473b,#9b4b9e,#3f62b8,#3a9aa8,#4a9b52,#b9a23c,#b4473b)}
+.disc:active{cursor:grabbing}
+.disc::before,.disc::after{content:"";position:absolute;background:rgba(243,235,225,.28);pointer-events:none}
+.disc::before{left:50%;top:12%;bottom:12%;width:1px}.disc::after{top:50%;left:12%;right:12%;height:1px}
+.disc i{position:absolute;z-index:1;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--paper);border:3px solid var(--graphite);left:50%;top:50%;pointer-events:none}
+.row{display:flex;gap:8px}
+.row button{flex:1;min-height:46px;border:0;border-radius:9px;background:var(--line);color:var(--paper);font:600 16px "Sofia Sans",system-ui,sans-serif;cursor:pointer}
+.row button:hover{background:#4a4e53}.row button[aria-pressed=true]{background:var(--sand);color:var(--graphite)}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.picks button{aspect-ratio:16/10;border:0;padding:0;border-radius:8px;background:#000 center/cover;cursor:pointer;opacity:.62}
+.picks button:hover{opacity:1}.picks button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--amber)}
+@media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr)}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.pair .view{border-radius:6px;touch-action:pan-y}
+.pair figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:14px}
+.pair figcaption span{color:var(--mute)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:4px 0 0;background:transparent;cursor:ew-resize;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#6b6d6f,var(--brick),var(--orange),var(--amber))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#6b6d6f,var(--brick),var(--orange),var(--amber))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--paper);border:4px solid var(--graphite);box-shadow:0 0 0 2px var(--paper)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--graphite)}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="color" id="cor">
+  <div class="wrap">
+    <div class="head"><h2>Mexa na cor</h2><p>Abaixo, arraste a barra para ver minha correção entrar em cada plano.</p></div>
+    <div class="desk">
+      <div class="mon"><img class="still" id="still" alt="Frame do aftermovie Bregue"><canvas id="gl" aria-hidden="true"></canvas></div>
+      <section class="grade" aria-label="Rodas de cor">
+        <p>Arraste as rodas e mude a cor deste frame.</p>
+        <div class="wheels" id="wheels"></div>
+        <div class="row"><button id="cmp" type="button" aria-pressed="false">Ver minha cor</button><button id="reset" type="button">Zerar rodas</button></div>
+        <div class="picks" id="picks" role="group" aria-label="Trocar o frame"></div>
+      </section>
+    </div>
+    <div class="pair" id="pair"></div>
+  </div>
+</section>
 
-      <!-- PROCESSO -->
-      <div class="process" data-reveal>
-        <div class="process__text">
-          <h3 class="title title--sm">Processo de <em>trabalho</em></h3>
-          <p>Cada projeto começa ouvindo: entender a ideia, o público e o objetivo. A partir daí desenho uma proposta visual, filmo com precisão e entrego com o acabamento que o trabalho merece.</p>
-        </div>
-        <ol class="steps">
-          <li><span>01</span>Briefing &amp; Conceito</li>
-          <li><span>02</span>Pré-produção</li>
-          <li><span>03</span>Produção</li>
-          <li><span>04</span>Pós-produção</li>
-          <li><span>05</span>Entrega</li>
-        </ol>
-      </div>
-    </section>
+<style>
+.band{overflow:hidden;background:var(--graphite);padding-block:0 clamp(40px,6vw,80px)}
+.band div{display:flex;width:max-content;animation:go 90s linear infinite}
+.band i{width:176px;height:99px;flex:none;margin-right:4px;border-radius:4px;background-size:800% 100%}
+.band .w{height:44px;width:200vw;margin-top:4px;background-size:660px 100%;background-color:#5c2a21;animation:none}
+@keyframes go{to{transform:translateX(-50%)}}
+</style>
+<div class="band" aria-hidden="true"><div id="band"></div><div class="w wv"></div></div>
 
-    <!-- CONTATO / ORÇAMENTO -->
-    <section class="section contact" id="contato" aria-labelledby="contact-title">
-      <div class="head head--center">
-        <h2 id="contact-title" class="title" data-split>Vamos fazer <em>acontecer</em></h2>
-        <p class="lead" data-reveal>Tem uma ideia? Me conta. Respondo com uma proposta pensada para o seu projeto.</p>
-      </div>
+<style>
+.about{background:var(--sand);color:var(--graphite)}
+.about .in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:stretch}
+.about img{display:block;width:100%;height:100%;min-height:clamp(360px,48vw,720px);object-fit:cover;object-position:45% 30%}
+.about .txt{padding:clamp(40px,6vw,96px) var(--pad);align-self:center;max-width:720px}
+.about p{font-size:clamp(19px,1.6vw,23px);line-height:1.5;margin-top:22px;max-width:44ch}
+.about .links{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:22px}
+.about .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.about :focus-visible,.quote :focus-visible{outline-color:var(--graphite)}
+@media(max-width:760px){.about .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="sobre">
+  <div class="in">
+    <img src="img/rafael.jpg" width="720" height="720" loading="lazy" alt="Rafael Nascimento trabalhando no notebook, com boné e fones no pescoço, em luz quente de fim de tarde">
+    <div class="txt">
+      <h2>Quem filma também edita</h2>
+      <p>Sou o Rafael, filmmaker, fotógrafo e editor em tempo real em Brasília. Acompanho o vídeo da captação à cor final.</p>
+      <p>Trabalho com eventos, shows, marcas e casais. Quando o prazo é o mesmo dia, edito com o evento ainda acontecendo.</p>
+      <div class="links"><a href="https://www.instagram.com/rafvisio/" target="_blank" rel="noopener">Instagram @rafvisio</a><a href="https://vimeo.com/user258670135" target="_blank" rel="noopener">Vimeo</a></div>
+    </div>
+  </div>
+</section>
 
-      <div class="contact__grid">
-        <div class="contact__info" data-reveal>
-          <h3 class="title title--xs">Vamos conectar</h3>
-          <ul class="channels">
-            <li><span>E-mail</span><a data-email-link href="#"><span data-email></span></a></li>
-            <li><span>WhatsApp</span><a data-whatsapp-link href="#" target="_blank" rel="noopener"><span data-phone></span></a></li>
-            <li><span>Instagram</span><a data-instagram-link href="#" target="_blank" rel="noopener">@<span data-instagram></span></a></li>
-          </ul>
-          <div class="useful">
-            <h4>Informações úteis para o orçamento</h4>
-            <ul>
-              <li>Tipo de projeto e objetivo</li>
-              <li>Prazo desejado para a entrega</li>
-              <li>Referências visuais (se houver)</li>
-              <li>Orçamento aproximado</li>
-            </ul>
-          </div>
-        </div>
+<style>
+.serv{padding-block:clamp(64px,9vw,128px)}
+.serv ul{list-style:none;margin-top:clamp(24px,4vw,48px);border-top:1px solid var(--line)}
+.serv li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,220px);gap:8px 40px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.serv h3{font-weight:800;font-size:clamp(27px,3.4vw,46px);letter-spacing:-.02em;line-height:1.05}
+.serv li p{color:var(--mute);max-width:46ch}
+.serv .th{aspect-ratio:16/9;border-radius:6px;background-size:800% 100%}
+@media(max-width:760px){.serv li{grid-template-columns:minmax(0,1fr) 112px}.serv li p{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="serv" id="servicos">
+  <div class="wrap"><h2>O que eu faço</h2><ul id="serv"></ul></div>
+</section>
 
-        <form class="form" data-contact-form novalidate data-reveal>
-          <label>Seu nome
-            <input name="nome" type="text" autocomplete="name" placeholder="Como você gostaria de ser chamado?" required>
-          </label>
-          <label>Seu e-mail
-            <input name="email" type="email" autocomplete="email" placeholder="seu@email.com" required>
-          </label>
-          <label>Fale sobre seu projeto
-            <textarea name="projeto" rows="6" placeholder="Ideia, objetivo, prazo… Quanto mais detalhes, melhor a proposta." required></textarea>
-          </label>
-          <p class="form__error" data-form-error role="alert"></p>
-          <div class="form__actions">
-            <button type="submit" class="btn" data-send="whatsapp">Enviar pelo WhatsApp</button>
-            <button type="submit" class="btn btn--ghost" data-send="email">Enviar por e-mail</button>
-          </div>
-          <p class="form__note">O formulário abre o WhatsApp ou o seu e-mail com a mensagem pronta.</p>
-        </form>
-      </div>
-    </section>
-  </main>
+<style>
+.quote{background:var(--orange);color:var(--graphite);padding-block:clamp(60px,8vw,116px)}
+.quote .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px clamp(32px,6vw,100px)}
+.quote .in>div>p{margin-top:20px;font-size:21px;line-height:1.45;max-width:34ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:grid;gap:6px;font-weight:700}
+.all{grid-column:1/-1}
+input:not([type=range]),select,textarea{width:100%;min-height:50px;padding:11px 14px;border:2px solid var(--graphite);border-radius:9px;background:var(--paper);color:var(--graphite);font:500 17px/1.4 "Sofia Sans",system-ui,sans-serif;color-scheme:light}
+textarea{min-height:116px;resize:vertical}
+.quote .btn{background:var(--graphite);color:var(--paper)}
+.quote .btn:hover{background:#000}
+.quote .btn.alt{background:transparent;color:var(--graphite);box-shadow:inset 0 0 0 2px var(--graphite)}
+.quote .btn.alt:hover{background:var(--amber)}
+#said{min-height:1.5em;font-weight:600}
+footer{padding-block:34px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 32px;color:var(--mute)}
+footer b{color:var(--paper);font-size:22px;font-weight:900;letter-spacing:-.02em}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-left:22px}
+@media(max-width:760px){.quote .in,form{grid-template-columns:minmax(0,1fr)}footer a{margin:0 22px 0 0}}
+</style>
+<section class="quote" id="orcamento">
+  <div class="wrap in">
+    <div><h2>Conte o que você quer filmar</h2><p>Preencha o que já sabe. A mensagem sai pronta para você colar na conversa comigo no Instagram.</p></div>
+    <form id="form">
+      <label>Seu nome<input id="nome" autocomplete="name"></label>
+      <label>Tipo de projeto<select id="tipo"><option>Evento com entrega no mesmo dia</option><option>Aftermovie</option><option>Vídeo para marca</option><option>Casamento ou ensaio</option><option>Motion</option><option>Edição ou cor</option><option>Outro</option></select></label>
+      <label>Data<input id="data" placeholder="Ex.: 14 de março"></label>
+      <label>Cidade<input id="cidade" placeholder="Ex.: Brasília"></label>
+      <label class="all">Sobre o projeto<textarea id="msg" placeholder="Onde vai ser usado, duração, referências"></textarea></label>
+      <div class="cta all"><button class="btn" type="submit">Copiar mensagem</button><a class="btn alt" id="chat" target="_blank" rel="noopener" href="https://ig.me/m/rafvisio">Abrir conversa no Instagram</a></div>
+      <p class="all" id="said" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><b>rafvisio</b><span>Rafael Nascimento, Brasília</span><span><a href="https://www.instagram.com/rafvisio/" target="_blank" rel="noopener">Instagram</a><a href="https://vimeo.com/user258670135" target="_blank" rel="noopener">Vimeo</a></span></div></footer>
 
-  <footer class="site-footer" data-footer></footer>
+<style>
+dialog{border:0;padding:0;background:#000;border-radius:12px;width:min(1200px,94vw);max-width:none;color:var(--paper);overflow:hidden}
+dialog.v{width:min(420px,94vw)}
+dialog::backdrop{background:rgba(12,17,18,.88)}
+dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}dialog.v iframe{aspect-ratio:auto;height:min(760px,78svh)}
+dialog video{display:block;width:100%;max-height:80svh;background:#000}dialog p{padding:40px 24px}
+dialog button{width:100%;min-height:48px;border:0;background:var(--panel);color:var(--paper);font:700 17px "Sofia Sans",system-ui,sans-serif;cursor:pointer}
+</style>
+<dialog id="dlg" aria-label="Vídeo"><div id="box"></div><button type="button" id="shut">Fechar</button></dialog>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/projects.js"></script>
-  <script src="script.js" defer></script>
+<script src="videos.js"></script>
+<script src="frames.js"></script>
+<script>
+{
+/* ===== Edite aqui ===== */
+const WHATSAPP = ''; // só números com DDI e DDD, ex.: 5561999999999. Preenchido, o botão passa a abrir o WhatsApp.
+const WORKS = [ // v = vídeo no Vimeo, p = número do vídeo em videos.js (Dropbox)
+  {k:'bsb',   c:'full',  t:'BSB Fight',          d:'Abertura do evento, 1:37',     v:1195836010, f:4},
+  {k:'bregue',c:'big',   t:'Bregue',             d:'Aftermovie, 1:15',             v:1195062565, f:3},
+  {k:'caixa', c:'small', t:'Caixa Cultural',     d:'Entrega no mesmo dia, 1:09',   v:1195060845, f:7},
+  {p:31,      c:'small', t:'Lumi, Na Praia',     d:'Evento, 1:25'},
+  {p:14,      c:'big',   t:'Festa Black',        d:'Aftermovie, 2:08'},
+  {k:'df',    c:'big',   t:'DF Instrumental 2025',d:'Entrega no mesmo dia, 1:00',  v:1195059578, f:1},
+  {k:'cx',    c:'small', t:'CX & Você',          d:'Evento corporativo, 2:24',     v:1195056111, f:4},
+  {p:3,       c:'third', t:'IDK, Chapada',       d:'Filme curto, 0:10'},
+  {p:33,      c:'third', t:'CEP',                d:'Aftermovie, 2:29'},
+  {p:34,      c:'third', t:'Aniversário André',  d:'Aftermovie, 1:22'},
+  {p:15,      c:'third', t:'Caravana de Natal',  d:'Brasal, 1:48'},
+  {p:29,      c:'third', t:'AEIS Socioambiental',d:'Institucional, 4:54'},
+  {p:4,       c:'third', t:'PHP',                d:'Apresentação, 1:04'},
+  {p:5,       c:'full lite', t:'Sinfor',         d:'Apresentação, 1:13'}];
+const LOOP = [ // abertura: projeto, nome na timeline, vídeo no Vimeo ou número em videos.js, segundo em que começa, zoom para tirar as tarjas
+  ['bsb','BSB Fight, abertura',1195836010,50,1.22],['bregue','Bregue, aftermovie',1195062565,24,1.02],
+  ['caixa','Caixa Cultural, mesmo dia',1195060845,44,1.02],['df','DF Instrumental 2025',1195059578,12,1.02],['chapada','IDK, Chapada',3,0,1.02]];
+const INSTA = ['C2Dclz_Jy9B','DU_myViki6r','DTf3PJ5EaK8','DQaGXkzjyFN','DLQnLWNSHjQ','DJKqt2iyBVV','DIhhRoiSKYw','DIKXUsKSjWs','DE3JFv0vYYm','DDr3Xp2p4Hk']; // capa em img/r0.jpg, img/r1.jpg...
+const ROLOS = [ // cada rolo do projetor: nome e números dos vídeos em videos.js
+  ['Shows e eventos',[9,10,11,12,13,74,75,6,7,73]],
+  ['Federal Fight',[17,18,19,20,21,22,23,24,25,26,27,28]],
+  ['Marcas e motion',[0,1,2,57,72,66,67,69,70,71]],
+  ['Shopping Parque Oeste',[39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]],
+  ['Imóveis e litoral',[36,37,38,58,59,60,61,62,63,64,65]],
+  ['Instagram',INSTA]];
+const COLOR = [
+  {k:'noel', t:'Caravana da Coca-Cola', d:'Edição em tempo real para a Brasal', f:4},
+  {k:'casal',t:'Casal no lago',         d:'Correção de cor',                    f:3}];
+const SERV = [
+  ['Filmagem','Captação de eventos, shows, marcas e casais.','caixa',3],
+  ['Edição em tempo real','O vídeo fica pronto no mesmo dia, para publicar com o evento acontecendo.','df',3],
+  ['Motion','Aberturas, títulos animados e letreiros integrados à cena.','bsb',1],
+  ['Cor','Correção e criação do visual, do arquivo da câmera à versão final.','noel',4],
+  ['Fotografia','Cobertura em foto para acompanhar o vídeo.','bregue',7]];
+const HERO = ['Bregue, aftermovie','Caixa Cultural','DF Instrumental 2025','BSB Fight'];
+/* ====================== */
+
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(hover:none)').matches;
+const pos = i => (i/7*100)+'% 0';
+
+/* Trabalhos: o cursor corre os quadros como em um navegador de clipes */
+const DB=window.DROPBOX, dbx=(i,q)=>DB.pasta+DB.videos[i]+'?'+DB.chave+'&'+q, raw=i=>dbx(i,'raw=1');
+const EMBED = !/claude/.test(location.hostname); // dentro do claude.ai vídeos externos são bloqueados: a página mostra quadros e abre o link
+$('grid').innerHTML = WORKS.map(w=>w.p!==undefined?`<a class="clip ${w.c}" data-p="${w.p}" href="${esc(dbx(w.p,'dl=0'))}" target="_blank" rel="noopener"><div class="view pic" style="background-image:url(img/w${w.p}.jpg)"></div><div class="cap"><h3>${esc(w.t)}</h3><span>${esc(w.d)}</span></div></a>`:`<a class="clip ${w.c}" href="https://vimeo.com/${w.v}" target="_blank" rel="noopener"><div class="view" data-f="${w.f}" style="background-image:url(img/${w.k}.jpg)"><div class="head-line"></div></div><div class="cap"><h3>${esc(w.t)}</h3><span>${esc(w.d)}</span></div></a>`).join('');
+const show = (v,i) => {
+  const cell = getComputedStyle(v).backgroundSize.startsWith('auto');
+  if(cell){ const w=v.clientHeight*16/9, x=-(i*w)-(w-v.clientWidth)/2; if(w>=v.clientWidth){v.style.backgroundPosition=x+'px 0';return}
+    const s=v.clientWidth*8; v.style.backgroundSize=s+'px auto'; v.style.backgroundPosition=(-i*v.clientWidth)+'px 50%'; v.dataset.wide=1; return }
+  if(v.dataset.wide){ v.style.backgroundPosition=(-i*v.clientWidth)+'px 50%'; return }
+  v.style.backgroundPosition=pos(i);
+};
+const views=[...document.querySelectorAll('#grid .view:not(.pic)')];
+const rest=()=>views.forEach(v=>{v.style.backgroundSize='';delete v.dataset.wide;show(v,+v.dataset.f)});
+rest(); addEventListener('resize',rest);
+views.forEach(v=>{
+  const a=v.parentElement, line=v.firstElementChild;
+  v.addEventListener('pointermove',e=>{ if(e.pointerType==='touch')return; const r=v.getBoundingClientRect(), p=Math.min(.999,Math.max(0,(e.clientX-r.left)/r.width)); a.classList.add('on'); line.style.left=p*100+'%'; show(v,Math.floor(p*8)); });
+  v.addEventListener('pointerleave',()=>{a.classList.remove('on');show(v,+v.dataset.f)});
+  a.addEventListener('keydown',e=>{ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return; e.preventDefault(); v._i=((v._i??+v.dataset.f)+(e.key==='ArrowRight'?1:7))%8; show(v,v._i); });
+});
+if(touch){ $('hint').textContent='Role a página para correr os quadros. Toque para assistir.';
+  if(!calm) addEventListener('scroll',()=>views.forEach(v=>{const r=v.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return; const p=1-(r.top+r.height/2)/innerHeight; show(v,Math.max(0,Math.min(7,Math.floor(p*8))))}),{passive:true}); }
+
+let playing = !calm; const seen = (el,cb)=>{const io=new IntersectionObserver(e=>cb(e[e.length-1].isIntersecting)); io.observe(el)};
+const openVid=(url,v)=>{$('dlg').classList.toggle('v',!!v); $('box').innerHTML=`<iframe src="${url}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Vídeo"></iframe>`; $('dlg').showModal()};
+const openFile=(i,v)=>{$('dlg').classList.toggle('v',!!v); $('box').innerHTML=`<video controls autoplay playsinline src="${esc(raw(i))}"></video>`; $('box').firstChild.onerror=()=>$('box').innerHTML=`<p>O vídeo não abriu aqui. <a href="${esc(dbx(i,'dl=0'))}" target="_blank" rel="noopener">Assistir no Dropbox</a></p>`; $('dlg').showModal()};
+$('dlg').addEventListener('close',()=>$('box').innerHTML=''); $('shut').onclick=()=>$('dlg').close(); $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+
+/* Onda de áudio desenhada uma vez e repetida */
+let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647; let bars=''; for(let x=2;x<660;x+=5){const h=4+rnd()*(12+22*Math.abs(Math.sin(x/660*Math.PI*3))); bars+=`<rect x="${x}" y="${22-h/2}" width="3" height="${h}" rx="1"/>`}
+const wave=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="660" height="44" viewBox="0 0 660 44" preserveAspectRatio="none"><g fill="#e0875f">${bars}</g></svg>`)}")`;
+document.querySelector('.wv').style.backgroundImage=wave;
+{const h=WORKS.filter(w=>w.k).flatMap(w=>[0,1,2,3,4,5,6,7].map(i=>`<i style="background-image:url(img/${w.k}.jpg);background-position:${pos(i)}"></i>`)).sort(()=>rnd()-.5).join(''); $('band').innerHTML=h+h}
+
+/* Abertura: a timeline corre e manda no vídeo de fundo */
+{
+const PX=110, DUR=6, N=LOOP.length, TOTAL=N*DUR, tl=$('tl'), track=$('track'), stage=$('stage');
+const seg=(l,i)=>`<div class="seg" data-i="${i}"><div class="rule"></div><div class="tag">${esc(l[1])}</div><div class="film">${[0,1,2,3,0].map(j=>`<i style="background-image:url(img/h-${l[0]}${j}.jpg);background-size:cover;background-position:center"></i>`).join('')}</div><div class="wave"></div></div>`;
+track.innerHTML=[0,1,2].map(()=>LOOP.map(seg).join('')).join('');
+track.querySelectorAll('.wave').forEach(w=>w.style.backgroundImage=wave);
+stage.innerHTML=LOOP.map(l=>[0,1,2,3].map(j=>`<img src="img/h-${l[0]}${j}.jpg" alt="">`).join('')).join('');
+const im=[...stage.children], segs=[...track.children], fr=[]; let t=.01, last=0, clip=-1, shot=-1, vis=true;
+const say=(i,m,v)=>fr[i]?.file?(m==='pause'?fr[i].f.pause():m==='play'?fr[i].f.play().catch(()=>{}):m==='setCurrentTime'?fr[i].f.currentTime=v:0):fr[i]?.f.contentWindow?.postMessage(JSON.stringify({method:m,value:v}),'https://player.vimeo.com');
+const mk=i=>{ if(!EMBED||fr[i])return; const l=LOOP[i]; if(l[2]<1000){const f=document.createElement('video'); f.muted=f.loop=f.playsInline=true; f.className='fv'; f.src=raw(l[2]); fr[i]={f,ok:false,file:1}; f.onplaying=()=>{fr[i].ok=true; if(i===clip)f.classList.add('show'); else f.pause()}; if(playing)f.play().catch(()=>{}); stage.append(f); return} const f=document.createElement('iframe'); f.allow='autoplay'; f.tabIndex=-1; f.title=l[1]; f.style.setProperty('--z',l[4]); f.src=`https://player.vimeo.com/video/${l[2]}?background=1&autoplay=1&muted=1&loop=1&dnt=1#t=${l[3]}s`; fr[i]={f,ok:false}; stage.append(f) };
+if(EMBED) addEventListener('message',e=>{ if(e.origin!=='https://player.vimeo.com')return; const i=fr.findIndex(x=>x&&x.f.contentWindow===e.source); if(i<0)return; let d=e.data; try{if(typeof d==='string')d=JSON.parse(d)}catch{return}
+  if(d.event==='ready'){say(i,'addEventListener','timeupdate');say(i,'setCurrentTime',LOOP[i][3])}
+  if(d.event==='timeupdate'&&!fr[i].ok&&d.data?.seconds>0){fr[i].ok=true; if(i===clip)fr[i].f.classList.add('show'); else say(i,'pause')} });
+const paint=()=>{ t=((t%TOTAL)+TOTAL)%TOTAL; const c=Math.floor(t/DUR), p=t/DUR-c, s=Math.min(3,Math.floor(p*4));
+  track.style.transform=`translate3d(${tl.clientWidth/2-(t+TOTAL)*PX}px,0,0)`;
+  if(c!==clip){ const old=clip; clip=c; segs.forEach(g=>g.classList.toggle('now',+g.dataset.i===c)); tl.setAttribute('aria-valuenow',c+1); tl.setAttribute('aria-valuetext',LOOP[c][1]);
+    if(EMBED){ fr[old]?.f.classList.remove('show'); if(fr[old]?.ok)say(old,'pause'); mk(c); if(fr[c].ok){say(c,'setCurrentTime',LOOP[c][3]); if(playing)say(c,'play'); fr[c].f.classList.add('show')} setTimeout(()=>mk((c+1)%N),1500) } }
+  const k=c*4+s; if(k!==shot){ im[shot]?.classList.remove('show'); shot=k; im[k].classList.add('show') }
+  im[k].style.transform=`scale(${1.03+(p*4-s)*.05})`; };
+const tick=n=>{ const d=Math.min(.05,(n-last)/1000); last=n; if(playing&&vis&&!drag){t+=d;paint()} requestAnimationFrame(tick) };
+let drag=null; seen(document.querySelector('.hero'),v=>vis=v);
+tl.addEventListener('pointerdown',e=>{drag={x:e.clientX,t,m:0};tl.setPointerCapture(e.pointerId)});
+tl.addEventListener('pointermove',e=>{if(!drag)return; const d=e.clientX-drag.x; drag.m=Math.max(drag.m,Math.abs(d)); t=drag.t-d/PX; paint()});
+const up=e=>{ if(!drag)return; if(drag.m<5&&e.type==='pointerup'){ t+=(e.clientX-tl.getBoundingClientRect().left-tl.clientWidth/2)/PX; paint() } drag=null }; tl.addEventListener('pointerup',up); tl.addEventListener('pointercancel',up);
+tl.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!k)return; e.preventDefault(); t=(clip+k+N)%N*DUR+.01; paint()});
+const ico=()=>{$('pp').innerHTML=playing?'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>':'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 2l13 8-13 8z"/></svg>'; $('pp').setAttribute('aria-label',playing?'Pausar animações':'Tocar animações'); document.body.classList.toggle('paused',!playing)};
+$('pp').onclick=()=>{playing=!playing;ico();say(clip,playing?'play':'pause')}; ico();
+addEventListener('resize',paint); paint(); requestAnimationFrame(tick);
+}
+
+/* Projetor: o rolo gira, para em cada vertical e projeta o vídeo na tela */
+{
+const reel=$('reel'), spin=$('spin'), pw=$('pw'), scv=$('scv'), HOLD=EMBED?6:2.2, MOVE=1.25;
+let list=[], n=1, st=36, a=0, step=0, last=0, now=-1, vis=false, drag=null, stop=false, cells=[], tm=0;
+const ig=x=>typeof x==='string', url=x=>ig(x)?'https://www.instagram.com/reel/'+x+'/':dbx(x,'dl=0'), pic=(x,i)=>ig(x)?`img/r${i}.jpg`:`img/v${x}.jpg`;
+const side=()=>innerWidth>760;
+const load=k=>{ list=ROLOS[k][1]; n=list.length; st=360/n; a=0; step=0; now=-1; const w=Math.min(11.8,135/n), h=w*16/9, up=(46-h/2)/h*100;
+  spin.innerHTML=[0,1,2,3,4].map(i=>`<span class="hole" style="transform:rotate(${i*72}deg) translateY(-150%)"></span>`).join('')+list.map((x,i)=>`<a class="cell" data-i="${i}" draggable="false" href="${esc(url(x))}" target="_blank" rel="noopener" aria-label="${ROLOS[k][0]}, vídeo ${i+1} de ${n}" style="width:${w}%;margin:${-h/2}% 0 0 ${-w/2}%;transform:rotate(${i*st}deg) translateY(${-up}%)"><img draggable="false" src="${pic(x,i)}" alt=""></a>`).join('');
+  cells=[...spin.querySelectorAll('.cell')]; [...$('rolls').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k)); paint() };
+const live=()=>{ clearTimeout(tm); scv.classList.remove('on'); scv.pause(); const x=list[now]; if(!EMBED||ig(x)||!vis||!playing)return; tm=setTimeout(()=>{scv.src=raw(x);scv.play().catch(()=>{})},700) };
+scv.onplaying=()=>scv.classList.add('on');
+const paint=()=>{ spin.style.transform=`rotate(${(side()?-90:0)+a}deg)`; const i=((Math.round(-a/st)%n)+n)%n; if(i!==now){cells[now]?.classList.remove('now');now=i;cells[i].classList.add('now');$('scr').src=pic(list[i],i);$('screen').href=url(list[i]);$('screen').setAttribute('aria-label',`Assistir ao vídeo ${i+1} de ${n}`);live()} };
+const beam=()=>{ const o=pw.getBoundingClientRect(), s=$('screen').getBoundingClientRect(), r=reel.getBoundingClientRect(), D=r.width, X=v=>v-o.left, Y=v=>v-o.top; let q,g;
+  if(side()){ const x=X(r.left+D*.03), y=Y(r.top+D/2); q=[[x,y-D*.045],[X(s.right),Y(s.top)],[X(s.right),Y(s.bottom)],[x,y+D*.045]]; g=[x,y,X(s.right),y] }
+  else { const x=X(r.left+D/2), y=Y(r.top+D*.03); q=[[x-D*.045,y],[X(s.left),Y(s.bottom)],[X(s.right),Y(s.bottom)],[x+D*.045,y]]; g=[x,y,x,Y(s.bottom)] }
+  $('poly').setAttribute('points',q.map(p=>p.join()).join(' ')); ['x1','y1','x2','y2'].forEach((k,i)=>$('bg').setAttribute(k,g[i])) };
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const tick=m=>{ const d=Math.min(.05,(m-last)/1000); last=m; if(playing&&vis&&!drag&&!stop&&!$('dlg').open){ step+=d/HOLD; const f=Math.floor(step), p=(step-f)*HOLD-(HOLD-MOVE); a=-(f+ease(Math.max(0,p/MOVE)))*st; paint() } requestAnimationFrame(tick) };
+const ang=e=>{const r=reel.getBoundingClientRect(); return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+reel.addEventListener('pointerdown',e=>{drag={p:ang(e),m:0}});
+addEventListener('pointermove',e=>{ if(!drag)return; let d=ang(e)-drag.p; if(d>180)d-=360; if(d<-180)d+=360; drag.p=ang(e); drag.m+=Math.abs(d); a+=d; paint() });
+let moved=0; const end=()=>{ if(!drag)return; moved=drag.m; drag=null; step=Math.round(-a/st); a=-step*st; paint() }; addEventListener('pointerup',end); addEventListener('pointercancel',end);
+reel.addEventListener('focusin',e=>stop=e.target.matches(':focus-visible')); reel.addEventListener('focusout',()=>stop=false);
+$('rolls').innerHTML=ROLOS.map(r=>`<button type="button" aria-pressed="false">${esc(r[0])}</button>`).join('');
+$('rolls').onclick=e=>{const b=e.target.closest('button'); if(b)load([...$('rolls').children].indexOf(b))};
+pw.addEventListener('click',e=>{ const l=e.target.closest('a'); if(!l)return; const c=l.classList.contains('cell'); if(c&&moved>4){e.preventDefault();moved=0;return} if(!EMBED||e.metaKey||e.ctrlKey)return; e.preventDefault(); const x=list[c?+l.dataset.i:now]; scv.pause(); ig(x)?openVid(url(x)+'embed/',1):openFile(x,1) });
+seen(pw,v=>{vis=v;live()}); $('pp').addEventListener('click',live); new ResizeObserver(()=>{paint();beam()}).observe(pw); load(0); beam(); requestAnimationFrame(tick);
+}
+/* Projetos do Dropbox: tocam sem som ao passar o mouse */
+if(EMBED&&!touch) document.querySelectorAll('#grid a[data-p]').forEach(l=>{ const v=l.firstElementChild; let t,m; l.addEventListener('pointerenter',()=>t=setTimeout(()=>{m=document.createElement('video'); m.muted=m.loop=m.playsInline=true; m.onplaying=()=>m.classList.add('on'); m.src=raw(l.dataset.p); v.append(m); m.play().catch(()=>{})},250)); l.addEventListener('pointerleave',()=>{clearTimeout(t); if(m){m.pause();m.removeAttribute('src');m.load();m.remove();m=null}}) });
+if(EMBED) $('grid').addEventListener('click',e=>{ const l=e.target.closest('a'); if(!l||e.metaKey||e.ctrlKey)return; e.preventDefault(); if(l.dataset.p){openFile(l.dataset.p);return} openVid('https://player.vimeo.com/video/'+l.href.split('/').pop()+'?autoplay=1&dnt=1') });
+
+/* Cor */
+$('pair').innerHTML = COLOR.map((w,n)=>`<figure><div class="view" id="cv${n}" style="background-image:url(img/${w.k}.jpg)"></div><input type="range" id="cr${n}" min="0" max="7" value="${w.f}" aria-label="Da câmera à cor final: ${esc(w.t)}"><figcaption><h3>${esc(w.t)}</h3><span>${esc(w.d)}</span></figcaption></figure>`).join('');
+COLOR.forEach((w,n)=>{const v=$('cv'+n),r=$('cr'+n),d=()=>v.style.backgroundPosition=pos(+r.value); r.addEventListener('input',d); d();
+  v.addEventListener('pointermove',e=>{const b=v.getBoundingClientRect(); r.value=Math.min(7,Math.max(0,Math.floor((e.clientX-b.left)/b.width*8))); d()})});
+
+$('serv').innerHTML = SERV.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><div class="th" style="background-image:url(img/${s[2]}.jpg);background-position:${pos(s[3])}"></div></li>`).join('');
+
+/* Mesa de cor: gradação ao vivo com sombras, médios e luzes */
+const W=[{n:'Sombras',c:'var(--brick)',x:0,y:0},{n:'Médios',c:'var(--orange)',x:0,y:0},{n:'Luzes',c:'var(--amber)',x:0,y:0}];
+const F=window.FRAMES||[]; let cur=0, flat=calm?0:1, original=false, draw=()=>{};
+$('still').src=F[0]||'';
+$('wheels').innerHTML=W.map((w,i)=>`<div class="wheel"><div class="disc" id="w${i}" style="--c:${w.c}" tabindex="0" role="slider" aria-label="${w.n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="neutro"><i></i></div>${w.n}</div>`).join('');
+$('picks').innerHTML=F.map((s,i)=>`<button type="button" aria-label="${HERO[i]}" title="${HERO[i]}" aria-pressed="${!i}" style="background-image:url(${s})"></button>`).join('');
+const put=i=>{const w=W[i],m=Math.hypot(w.x,w.y); if(m>1){w.x/=m;w.y/=m} const d=$('w'+i),k=d.firstElementChild; k.style.left=50+w.x*42+'%'; k.style.top=50+w.y*42+'%'; const q=Math.round(Math.min(1,m)*100); d.setAttribute('aria-valuenow',q); d.setAttribute('aria-valuetext',q?'intensidade '+q:'neutro')};
+const own=v=>{original=v; $('cmp').setAttribute('aria-pressed',v); draw()};
+W.forEach((w,i)=>{const d=$('w'+i), mv=e=>{const r=d.getBoundingClientRect(); w.x=((e.clientX-r.left)/r.width-.5)/.42; w.y=((e.clientY-r.top)/r.height-.5)/.42; flat=0; put(i); own(false)};
+  d.addEventListener('pointerdown',e=>{d.setPointerCapture(e.pointerId);mv(e)});
+  d.addEventListener('pointermove',e=>{if(d.hasPointerCapture(e.pointerId))mv(e)});
+  d.addEventListener('dblclick',()=>{w.x=w.y=0;put(i);draw()});
+  d.addEventListener('keydown',e=>{const s={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!s)return; e.preventDefault(); w.x+=s[0]*.1; w.y+=s[1]*.1; put(i); own(false)})});
+$('reset').onclick=()=>{W.forEach((w,i)=>{w.x=w.y=0;put(i)});own(false)};
+$('cmp').onclick=()=>own(!original);
+
+const gl=$('gl').getContext('webgl',{alpha:false,preserveDrawingBuffer:true});
+if(gl&&F.length){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}, P=gl.createProgram();
+  gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 u;uniform sampler2D t;uniform vec2 s;uniform vec2 o;uniform vec3 L,M,G;uniform float f;
+  void main(){vec3 c=texture2D(t,vec2(o.x+(u.x-o.x)*s.x,1.-(o.y+(u.y-o.y)*s.y))).rgb;
+  c=c*(1.+G)+L*(1.-c)*(1.-c);c=pow(clamp(c,0.,1.),1./(1.+M));
+  float g=dot(c,vec3(.3,.59,.11));vec3 l=mix(vec3(g),c,.35)*.5+.24;gl_FragColor=vec4(mix(c,l,f),1.);}`));
+  gl.linkProgram(P);gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(P,'p'),2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(P,n), u={s:U('s'),o:U('o'),L:U('L'),M:U('M'),G:U('G'),f:U('f')};
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+  let ar=16/9, ready=false; const c=$('gl');
+  /* o canvas só aparece depois do primeiro quadro; antes disso fica a imagem parada */
+  c.style.visibility='hidden';
+  const tint=(w,k)=>{if(original)return[0,0,0]; const a=Math.atan2(-w.y,w.x),m=Math.hypot(w.x,w.y)*k; return[Math.cos(a)*m,Math.cos(a-2.094)*m,Math.cos(a+2.094)*m]};
+  draw=()=>{ if(!ready)return; const d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d); if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+    gl.viewport(0,0,w,h); const r=w/h; gl.uniform2f(u.s,r<ar?r/ar:1,r<ar?1:ar/r); gl.uniform2f(u.o,.45,.6);
+    gl.uniform3fv(u.L,tint(W[0],.32));gl.uniform3fv(u.M,tint(W[1],.55));gl.uniform3fv(u.G,tint(W[2],.6));gl.uniform1f(u.f,original?0:flat);gl.drawArrays(gl.TRIANGLES,0,3); c.style.visibility='visible' };
+  const load=i=>{const im=new Image(); im.onload=()=>{ar=im.width/im.height;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);ready=true;draw()}; im.src=F[i]};
+  load(0);
+  const hs=new ResizeObserver(()=>draw()); hs.observe(c);
+  /* entrada única: do arquivo lavado da câmera para a cor final */
+  if(flat)seen($('gl'),v=>{if(!v||flat!==1)return; const t0=performance.now()+500,go=n=>{if(flat===0)return; const p=Math.min(1,Math.max(0,(n-t0)/1800)); flat=p<1?1-p*p*(3-2*p):0; draw(); if(p<1)requestAnimationFrame(go)}; requestAnimationFrame(go)});
+  $('picks').onclick=e=>{const b=e.target.closest('button'); if(!b)return; cur=[...$('picks').children].indexOf(b); [...$('picks').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===cur)); flat=0; $('still').alt='Frame de '+HERO[cur]; load(cur)};
+}else{ $('gl').remove(); document.querySelector('.grade').remove(); }
+
+/* Orçamento */
+const ids=['nome','tipo','data','cidade','msg'];
+const text=()=>{const g=i=>$(i).value.trim(); return [`Oi, Rafael!${g('nome')?' Aqui é '+g('nome')+'.':''} Quero um orçamento.`,`Projeto: ${g('tipo')}`,g('data')&&`Data: ${g('data')}`,g('cidade')&&`Cidade: ${g('cidade')}`,g('msg')&&`Detalhes: ${g('msg')}`].filter(Boolean).join('\n')};
+if(WHATSAPP){ const a=$('chat'); a.textContent='Enviar pelo WhatsApp'; const up=()=>a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text()); $('form').addEventListener('input',up); up(); document.querySelector('#orcamento p').textContent='Preencha o que já sabe. A mensagem sai pronta para enviar pelo WhatsApp.'; }
+$('form').addEventListener('submit',async e=>{e.preventDefault(); try{await navigator.clipboard.writeText(text()); $('said').textContent='Mensagem copiada. Agora abra a conversa e cole.'}catch{ $('said').innerText='Não deu para copiar sozinho. Selecione e copie:\n'+text() }});
+const hot=window.claude?.hot; hot?.snapshot?.(()=>ids.map(i=>$(i).value)); hot?.ready?.(d=>{if(Array.isArray(d))d.forEach((v,i)=>{if(v)$(ids[i]).value=v})});
+}
+</script>
 </body>
 </html>
